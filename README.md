@@ -3,7 +3,6 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![Ultralytics 8.2.103](https://img.shields.io/badge/Ultralytics-8.2.103-00ADD8.svg)](https://github.com/ultralytics/ultralytics)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 YOLOv8-SGA is a lightweight object detection model designed for real-time animal detection on edge devices. It enhances the YOLOv8n baseline through three architectural contributions: Squeeze-and-Excitation (SE) attention in the backbone, GhostNet-based feature aggregation (`GhostConv`, `C2fGhost`) for parameter efficiency, and a Large Separable Convolution Detection Head (LSCDH) that enlarges the receptive field while reducing head parameters. A small-target P2 detection branch is added to handle distant or small-scale animals.
 
@@ -205,6 +204,4 @@ Detection Head." 2026.
 
 ---
 
-## License
 
-Released under the MIT License. See [LICENSE](LICENSE).
