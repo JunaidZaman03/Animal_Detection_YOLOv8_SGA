@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yolov8-sga"
+version = "1.0.0"
+description = "YOLOv8-SGA: lightweight animal detection with SE attention, GhostNet, and LSCDH."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Junaid Zaman" }
+]
+keywords = ["yolov8", "object-detection", "animal-detection", "ghostnet", "se-attention", "lscdh"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+  "ultralytics==8.2.103",
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "numpy>=1.23",
+  "opencv-python>=4.7",
+  "pyyaml>=6.0",
+  "pandas>=1.5",
+  "tqdm>=4.65",
+  "matplotlib>=3.6",
+  "seaborn>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.1",
+  "black>=23.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/JunaidZaman03/yolov8-sga-animal-detection"
+Repository = "https://github.com/JunaidZaman03/yolov8-sga-animal-detection"
+Issues = "https://github.com/JunaidZaman03/yolov8-sga-animal-detection/issues"
+
+[project.scripts]
+sga-train = "yolov8_sga.training.trainer:SGATrainer"
+sga-evaluate = "yolov8_sga.evaluation.evaluator:SGAEvaluator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"yolov8_sga" = ["*.yaml", "*.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
